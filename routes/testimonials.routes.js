@@ -1,12 +1,15 @@
 const express = require('express');
 const router = express.Router();
-const c = require('../controllers/testimonials.controller.js');
+const Testimonial = require('../models/testimonial.model');
 
-router.get('/testimonials',        c.getAll);
-router.get('/testimonials/random', c.getRandom);
-router.get('/testimonials/:id',    c.getById);
-router.post('/testimonials',       c.postNew);
-router.put('/testimonials/:id',    c.putById);
-router.delete('/testimonials/:id', c.deleteById);
+// GET all testimonials
+router.get('/testimonials', async (req, res) => {
+  try {
+    const testimonials = await Testimonial.find();
+    res.json(testimonials);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 
 module.exports = router;

@@ -1,12 +1,15 @@
 const express = require('express');
 const router = express.Router();
-const c = require('../controllers/concerts.controller.js');
+const Concert = require('../models/concert.model'); // model Mongo
 
-router.get('/concerts',        c.getAll);
-router.get('/concerts/random', c.getRandom);
-router.get('/concerts/:id',    c.getById);
-router.post('/concerts',       c.postNew);
-router.put('/concerts/:id',    c.putById);
-router.delete('/concerts/:id', c.deleteById);
+// GET all concerts
+router.get('/concerts', async (req, res) => {
+  try {
+    const concerts = await Concert.find(); // pobiera wszystko z kolekcji
+    res.json(concerts);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 
 module.exports = router;
